@@ -40,7 +40,7 @@ public enum Move {
             case 2 -> "2";
             case 3 -> "'";
             default -> "";
-        }
+        };
     }
 
     /**
@@ -51,7 +51,7 @@ public enum Move {
      * @throws IllegalArgumentException if no move is found for the given face and number of turns.
      */
     public static Move of(Face face, int turns) {
-        for (Move m : value()) {
+        for (Move m : values()) {
             if (m.face == face && m.turns == turns) return m;
         }
         throw new IllegalArgumentException("No move found for face " + face + " with turns " + turns);
@@ -74,27 +74,27 @@ public enum Move {
          * The 6 clockwise quarter turns of the Rubik's Cube, which are the base moves from which all other moves can be derived.
          * This class is nested so it is initialized lazily.
          */
-        private static final CubeState U = new CubeState(
+        private static final CubeState U_BASE = new CubeState(
             b(3, 0, 1, 2, 4, 5, 6, 7),             b(0, 0, 0, 0, 0, 0, 0, 0),
             b(3, 0, 1, 2, 4, 5, 6, 7, 8, 9, 10, 11), b(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0));
 
-        private static final CubeState R = new CubeState(
+        private static final CubeState R_BASE = new CubeState(
                 b(4, 1, 2, 0, 7, 5, 6, 3),             b(2, 0, 0, 1, 1, 0, 0, 2),
                 b(8, 1, 2, 3, 11, 5, 6, 7, 4, 9, 10, 0), b(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0));
 
-        private static final CubeState F = new CubeState(
+        private static final CubeState F_BASE = new CubeState(
                 b(1, 5, 2, 3, 0, 4, 6, 7),             b(1, 2, 0, 0, 2, 1, 0, 0),
                 b(0, 9, 2, 3, 4, 8, 6, 7, 1, 5, 10, 11), b(0, 1, 0, 0, 0, 1, 0, 0, 1, 1, 0, 0));
 
-        private static final CubeState D = new CubeState(
+        private static final CubeState D_BASE = new CubeState(
                 b(0, 1, 2, 3, 5, 6, 7, 4),             b(0, 0, 0, 0, 0, 0, 0, 0),
                 b(0, 1, 2, 3, 5, 6, 7, 4, 8, 9, 10, 11), b(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0));
 
-        private static final CubeState L = new CubeState(
+        private static final CubeState L_BASE = new CubeState(
                 b(0, 2, 6, 3, 4, 1, 5, 7),             b(0, 1, 2, 0, 0, 2, 1, 0),
                 b(0, 1, 10, 3, 4, 5, 9, 7, 8, 2, 6, 11), b(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0));
 
-        private static final CubeState B = new CubeState(
+        private static final CubeState B_BASE = new CubeState(
                 b(0, 1, 3, 7, 4, 5, 2, 6),             b(0, 0, 1, 2, 0, 0, 2, 1),
                 b(0, 1, 2, 11, 4, 5, 6, 10, 8, 9, 3, 7), b(0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1, 1));
 
