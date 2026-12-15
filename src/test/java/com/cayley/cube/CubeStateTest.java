@@ -157,4 +157,13 @@ class CubeStateTest {
         assertTrue(s.contains("cornerPerm") && s.contains("cornerOri")
                 && s.contains("edgePerm") && s.contains("edgeOri"));
     }
+
+    // accessors
+    
+    @Test
+    void accessorsReturnCopies() {
+        CubeState s = new CubeState();
+        s.cornerPerm()[0] = 5;
+        assertEquals(CubeState.SOLVED, s);
+    }
 }
