@@ -25,6 +25,11 @@ public final class CubeState {
         for (byte i = 0; i < EDGES; i++) edgePerm[i] = i;
     }
 
+    public byte[] cornerPerm() { return cornerPerm.clone(); }
+    public byte[] cornerOri() { return cornerOri.clone(); }
+    public byte[] edgePerm() { return edgePerm.clone(); }
+    public byte[] edgeOri() { return edgeOri.clone(); }
+
     /**
      * Creates a state from raw data.
      * Note: This only checks the length of the state to ensure that it is a valid cube state,
