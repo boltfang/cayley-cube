@@ -1,6 +1,7 @@
 package com.cayley.cube;
 
 import java.util.Arrays;
+
 /**
  * Represents the state of a Rubik's cube using separate arrays for
  * corner and edge representations and orientations.

@@ -5,9 +5,15 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
+/**
+ * Validates a cube state to ensure it represents a physically possible configuration of a Rubik's cube.
+ */
 public final class CubeValidator {
     private CubeValidator() {}
 
+    /**
+     * Represents a specific problem found in a cube state.
+     */
     public enum Problem {
         INVALID_CORNER_PERMUTATION("Corner pieces are not a valid permutation of 0-7."),
         INVALID_EDGE_PERMUTATION("Edge pieces are not a valid permutation of 0-11."),
@@ -26,6 +32,12 @@ public final class CubeValidator {
         return validate(state).isEmpty();
     }
 
+    /**
+     * Validates the given cube state and returns a list of problems found.
+     * If the list is empty, the cube state is valid.
+     * @param state The cube state to validate.
+     * @return A list of problems found in the cube state.
+     */
     public static List<Problem> validate(CubeState state) {
         byte[] cp = state.cornerPerm(), co = state.cornerOri();
         byte[] ep = state.edgePerm(), eo = state.edgeOri();
@@ -48,6 +60,11 @@ public final class CubeValidator {
         return Collections.unmodifiableList(problems);
     }
 
+    /**
+     * Checks if the given array represents a valid permutation of the numbers 0 to n-1.
+     * @param a The array to check.
+     * @return True if the array is a valid permutation, false otherwise.
+     */
     private static boolean isPermutation(byte[] a) {
         boolean[] seen = new boolean[a.length];
         for (byte v : a) {
@@ -57,6 +74,12 @@ public final class CubeValidator {
         return true;
     }
 
+    /**
+     * Checks if all elements in the given array are within the range [0, bound).
+     * @param a The array to check.
+     * @param bound The exclusive upper bound for the values in the array.
+     * @return True if all elements are within the range, false otherwise.
+     */
     private static boolean allInRange(byte[] a, int bound) {
         for (byte v : a) {
             if (v < 0 || v >= bound) return false;
@@ -64,12 +87,24 @@ public final class CubeValidator {
         return true;
     }
 
+    /**
+     * Calculates the sum of the elements in the given byte array.
+     * @param a The array whose elements are to be summed.
+     * @return The sum of the elements in the array.
+     */
     private static int sum(byte[] a) {
         int total = 0;
         for (byte v : a) total += v;
         return total;
     }
 
+    /**
+     * Calculates the parity of the given permutation array.
+     * The parity is determined by counting the number of inversions in the permutation.
+     * An inversion is a pair of indices (i, j) such that i < j and a[i] > a[j].
+     * @param perm The permutation array to check.
+     * @return 0 if the permutation has even parity, 1 if it has odd parity.
+     */
     private static int parity(byte[] perm) {
         int inversions = 0;
         for (int i = 0; i < perm.length; i++) {

@@ -4,6 +4,9 @@ import com.cayley.cube.Move;
 import java.util.List;
 import java.util.stream.Collectors;
 
+/**
+ * Formats a list of Move objects into a string representation.
+ */
 public final class MoveFormatter {
     private MoveFormatter() {}
 
